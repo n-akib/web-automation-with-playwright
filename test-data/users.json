@@ -1,0 +1,30 @@
+{
+  "validUser": {
+    "name": "Existing User",
+    "email": "existing.user@example.com",
+    "password": "Password@123"
+  },
+  "invalidUser": {
+    "email": "invalid.user@example.com",
+    "password": "WrongPassword@123"
+  },
+  "registrationUser": {
+    "name": "Automation User",
+    "password": "Password@123",
+    "birthDay": "10",
+    "birthMonth": "5",
+    "birthYear": "1994",
+    "subscribeNewsletter": true,
+    "receiveOffers": true,
+    "firstName": "Automation",
+    "lastName": "Engineer",
+    "company": "QA Labs",
+    "address1": "123 Main Street",
+    "address2": "Suite 4",
+    "country": "United States",
+    "state": "California",
+    "city": "San Francisco",
+    "zipcode": "94105",
+    "mobileNumber": "1234567890"
+  }
+}
