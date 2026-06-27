@@ -2,6 +2,8 @@
 
 Production-style Playwright automation framework for [Automation Exercise](https://automationexercise.com/) using JavaScript, Playwright Test, Page Object Model, reusable fixtures, external test data, API coverage, network mocking, file upload handling, iframe handling, retries, tagging, and CI execution.
 
+Now with Cucumber BDD integration!
+
 ## Folder structure
 
 ```text
@@ -9,6 +11,10 @@ Production-style Playwright automation framework for [Automation Exercise](https
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml
+├── features/               ← Gherkin feature files
+│   ├── auth.feature
+│   ├── cart-checkout.feature
+│   └── products.feature
 ├── fixtures/
 │   └── base.fixture.js
 ├── pages/
@@ -21,6 +27,12 @@ Production-style Playwright automation framework for [Automation Exercise](https
 │   ├── ProductDetailsPage.js
 │   ├── ProductsPage.js
 │   └── SignupPage.js
+├── reports/                ← Generated reports (git-ignored)
+├── step-definitions/       ← Step definitions and browser hooks
+│   ├── auth.steps.js
+│   ├── cart-checkout.steps.js
+│   ├── hooks.js
+│   └── products.steps.js
 ├── test-data/
 │   ├── contact.json
 │   ├── products.json
@@ -43,6 +55,7 @@ Production-style Playwright automation framework for [Automation Exercise](https
 │   └── testHelpers.js
 ├── .env.example
 ├── .gitignore
+├── cucumber.json           ← Cucumber BDD configuration
 ├── package.json
 ├── playwright.config.js
 └── README.md
@@ -58,6 +71,7 @@ cp .env.example .env
 
 ## Run tests
 
+### Playwright Runner Tests
 ```bash
 npm test
 npm run test:smoke
@@ -66,9 +80,39 @@ npm run test:api
 npm run report
 ```
 
+### Cucumber BDD Tests
+```bash
+npm run test:bdd
+```
+
+To run scenarios matching a specific tag (e.g. `@smoke`):
+```bash
+npx cucumber-js --tags "@smoke"
+```
+
+## Test Reports
+
+### Playwright HTML Report
+```bash
+npm run report
+```
+
+### Cucumber HTML Report
+The Cucumber BDD runner generates an HTML report at `reports/cucumber-report.html`.
+
+To open the Cucumber HTML report on Mac, run:
+```bash
+open reports/cucumber-report.html
+```
+
+Below is an example of the Cucumber HTML report interface showing passed and failed scenarios:
+
+![Cucumber HTML Report](reports/cucumber-report.png)
+
 ## Design highlights
 
 - JavaScript-only Playwright framework with Playwright Test Runner
+- Cucumber BDD integration utilizing Gherkin feature files and hooks mapped to the Page Object Model
 - POM-based page abstractions and reusable custom fixtures
 - Parallel execution enabled globally and within suites where safe
 - Multi-browser projects for Chromium, Firefox, and WebKit
