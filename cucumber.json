@@ -1,0 +1,7 @@
+{
+  "default": {
+    "paths": ["features/**/*.feature"],
+    "require": ["step-definitions/**/*.js"],
+    "format": ["html:reports/cucumber-report.html"]
+  }
+}
